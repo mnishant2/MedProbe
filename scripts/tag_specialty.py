@@ -1,14 +1,5 @@
 #!/usr/bin/env python
-"""Tag data/facts/facts.json with medical-specialty labels from S-MedQA.
-
-S-MedQA (https://github.com/nlp4health-lab/S-MedQA) assigns one of 15 specialties
-to each MedQA question. We join on exact question-text match. Unmatched facts
-get `specialty: "unknown"`.
-
-One-shot. Idempotent — re-runs produce the same output given the same S-MedQA
-dump. Writes the updated facts.json in place and an auxiliary
-`data/facts/specialty_map.json` for quick loading in downstream scripts.
-"""
+"""Tag data/facts/facts.json with medical-specialty labels from S-MedQA."""
 from __future__ import annotations
 
 import argparse

@@ -1,24 +1,5 @@
 #!/usr/bin/env python
-"""Calibration experiment + error analysis for the paper.
-
-For one (model, generator) combination:
-  1. Auto-pick the best (layer, position) pair from probe_results.csv
-  2. Refit the textbook-only linear probe using the same 80/20 fact-level split
-  3. Split the held-out 20% into 10% calibration / 10% test (fact-level)
-  4. Apply three post-hoc calibration methods to the probe's raw probabilities:
-       - none (raw sigmoid)
-       - Platt scaling (sklearn.linear_model.LogisticRegression on probe output)
-       - isotonic regression (sklearn.isotonic.IsotonicRegression)
-  5. Score ECE (10-bin equal-width) per register under each calibration method
-  6. Save per-variant predictions (fact_id, register, label, raw_prob, platt,
-     isotonic, correct_pred) → outputs/errors/<model>/<gen>/predictions.csv
-  7. For each register, surface the top-K highest-confidence failures
-     (false positives and false negatives), joined against variants.json
-     for human-readable Q/A text → outputs/errors/<model>/<gen>/top_failures.md
-  8. Save ECE summary table → outputs/errors/<model>/<gen>/ece_summary.csv
-
-Wall time: <5 min on a rome CPU once activations are warm (fits in memory).
-"""
+"""Calibration experiment + error analysis for the paper."""
 from __future__ import annotations
 
 import argparse

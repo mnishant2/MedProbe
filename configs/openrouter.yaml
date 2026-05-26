@@ -4,7 +4,7 @@ openrouter:
   referer: https://example.com/medprobe
   app_title: medprobe
 
-  # Named generator profiles. --generator <name> on scripts/03_generate_variants.py picks one.
+  # Named generator profiles. --generator <name> on scripts/generate_variants.py picks one.
   generators:
     sonnet:
       model: anthropic/claude-sonnet-4.5

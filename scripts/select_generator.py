@@ -1,17 +1,5 @@
 #!/usr/bin/env python
-"""Combine lexical (Tier 1) + LLM-judge (Tier 2) scores across generators,
-apply the weighted selection criteria, and emit the winner + LaTeX table.
-
-Prerequisites
-    scripts/03_generate_variants.py or scripts/pilot_compare.py must have been
-    run for each generator in --generators; scripts/09_judge_quality.py must
-    have been run on each as well.
-
-Usage
-    uv run python scripts/10_select_generator.py \
-        --generators sonnet gpt4o-mini gemini \
-        --n-facts 20
-"""
+"""Combine lexical (Tier 1) + LLM-judge (Tier 2) scores across generators,"""
 from __future__ import annotations
 
 import argparse

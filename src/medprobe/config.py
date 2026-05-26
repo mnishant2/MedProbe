@@ -1,5 +1,4 @@
-"""Config loader. Merges default.yaml + models.yaml + openrouter.yaml + probe.yaml
-and applies CLI overrides."""
+"""Config loader. Merges default.yaml + models.yaml + openrouter.yaml + probe.yaml"""
 from __future__ import annotations
 
 from pathlib import Path

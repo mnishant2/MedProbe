@@ -1,6 +1,5 @@
 #!/usr/bin/env python
-"""Select N facts from the configured dataset, tag rarity, attach one wrong answer.
-Writes to data/facts/facts.json."""
+"""Select N facts from the configured dataset, tag rarity, attach one wrong answer."""
 from __future__ import annotations
 
 import argparse

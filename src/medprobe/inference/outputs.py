@@ -1,8 +1,4 @@
-"""Output-level baselines packaged as reusable utilities.
-
-Entropy and verbal confidence are already computed per-variant during extract_one();
-this module aggregates them across a model run and exposes a self-consistency helper.
-"""
+"""Output-level baselines packaged as reusable utilities."""
 from __future__ import annotations
 
 from typing import Any

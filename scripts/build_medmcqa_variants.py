@@ -1,16 +1,5 @@
 #!/usr/bin/env python
-"""Build MedMCQA "variants" file in the same schema the rest of the pipeline expects.
-
-No register rewriting is performed: each MedMCQA fact yields two entries in the
-output variants.json, both tagged register='textbook'. This lets us reuse
-scripts/05_extract_activations.py and the probe-evaluation code without
-modification, while keeping the cross-dataset eval pure (probe trained on
-MedQA-textbook → tested on MedMCQA-textbook).
-
-Output paths:
-    data/facts/medmcqa-facts.json          (per-fact metadata incl. subject)
-    data/variants/medmcqa-textbook/variants.json
-"""
+"""Build MedMCQA "variants" file in the same schema the rest of the pipeline expects."""
 from __future__ import annotations
 
 import argparse

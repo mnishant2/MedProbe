@@ -1,22 +1,5 @@
 #!/usr/bin/env python
-"""Cross-dataset robustness evaluation: probe trained on MedQA-textbook,
-tested on MedMCQA-textbook.
-
-Reuses the same fact-level 80/20 split + best-layer selection from the
-primary experiment so the in-distribution textbook AUROC reproduces
-exactly. The evaluation is then extended to MedMCQA activations.
-
-Output: outputs/probes/cross_dataset_eval.csv with columns
-    model_slug, layer, position, source, n, auroc, auroc_ci_lo, auroc_ci_hi
-
-`source` is either 'medqa-textbook-test' (the held-out 20% of MedQA
-textbook) or 'medmcqa' (full MedMCQA at register=textbook).
-
-Run prerequisites:
-    1. MedQA Sonnet activations exist at <activations_dir>/<model>/
-    2. MedMCQA activations exist at <medmcqa_activations_dir>/<model>/
-       (extracted with --generator medmcqa-textbook)
-"""
+"""Cross-dataset robustness evaluation: probe trained on MedQA-textbook,"""
 from __future__ import annotations
 
 import argparse

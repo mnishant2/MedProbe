@@ -1,19 +1,5 @@
 #!/usr/bin/env python
-"""Run the LLM-as-judge rubric on a generator's variants.json.
-
-Produces `outputs/judge/<generator>/<judge_profile>/scores.json` plus a roll-up
-printed to stdout. Resumable; chunkable via --start/--end.
-
-Examples
-    # Judge sonnet variants with the default routed judge (gpt-4o):
-    uv run python scripts/09_judge_quality.py --generator sonnet
-
-    # Override the judge profile explicitly:
-    uv run python scripts/09_judge_quality.py --generator gpt4o-mini --judge claude-sonnet
-
-    # SLURM array: chunk the job list
-    uv run python scripts/09_judge_quality.py --generator sonnet --start 0 --end 40
-"""
+"""Run the LLM-as-judge rubric on a generator's variants.json."""
 from __future__ import annotations
 
 import argparse

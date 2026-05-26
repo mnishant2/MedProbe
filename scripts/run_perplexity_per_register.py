@@ -1,24 +1,5 @@
 #!/usr/bin/env python
-"""Compute next-token perplexity per (source, register, label) for every variant
-in the pipeline, plus MedQA and MedMCQA native text as reference distributions.
-
-This is review §7 experiment A. The motivation is that Haller et al. report
-brittleness under high-perplexity OOD shifts; if our register variants sit at
-the low-perplexity end of the distribution and inside the perplexity range of
-native MedQA, the small register-Δ becomes consistent with their picture rather
-than in tension with it.
-
-Produces outputs/probes/perplexity_per_register.csv with columns:
-    source, register, label, fact_id, variant_key, n_input_tokens,
-    mean_nll, perplexity
-
-`source` ∈ {medqa-native, medmcqa-native, medqa-sonnet, medmcqa-sonnet}.
-`register` is "native" for the two -native sources and one of {textbook,
-patient, clinical_note, colloquial} for the two -sonnet sources.
-
-Reference LM defaults to gemma-2-2b-it (smallest in our lineup, ~10 minutes on
-A100 for ~5,800 sequences). Override with --reference-model.
-"""
+"""Compute next-token perplexity per (source, register, label) for every variant"""
 from __future__ import annotations
 
 import argparse

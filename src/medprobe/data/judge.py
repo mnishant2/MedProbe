@@ -1,18 +1,4 @@
-"""LLM-as-judge infrastructure for register-rewrite quality evaluation.
-
-Two-tier design:
-    Tier 1 (automatic, fast)   → src/medprobe/data/quality.py
-    Tier 2 (LLM-as-judge, $)   → this module
-
-Rubric lives in configs/judge.yaml and is loaded as an OmegaConf node. Each
-dimension contains a list of binary yes/no questions; the judge is asked to
-answer each question with 0 or 1. Dimension score = mean of its Qs. Composite
-= mean of dimensions.
-
-Cross-family judge routing avoids egocentric bias (Zheng et al. 2023):
-a generator is never judged by its own model family. Mapping is in
-configs/judge.yaml::judge.route.
-"""
+"""LLM-as-judge infrastructure for register-rewrite quality evaluation."""
 from __future__ import annotations
 
 import json

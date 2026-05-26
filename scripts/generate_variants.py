@@ -35,7 +35,7 @@ def main() -> int:
 
     facts_path = Path(args.facts) if args.facts else (resolve_path(cfg, "facts_dir") / "facts.json")
     if not facts_path.exists():
-        raise FileNotFoundError(f"No facts file at {facts_path} — run scripts/02_build_facts.py first.")
+        raise FileNotFoundError(f"No facts file at {facts_path} — run scripts/build_facts.py first.")
     facts = load_facts(facts_path)
     if args.n_facts is not None:
         facts = facts[: args.n_facts]

@@ -1,8 +1,4 @@
-"""Output-level baselines: token entropy, verbal confidence, self-consistency.
-
-Each baseline is packaged as a scorer that takes a variants dict (augmented with
-per-variant inference metadata written by scripts/05_extract_activations.py) and
-returns per-register AUROC."""
+"""Output-level baselines: token entropy, verbal confidence, self-consistency."""
 from __future__ import annotations
 
 import json

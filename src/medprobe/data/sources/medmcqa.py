@@ -1,17 +1,4 @@
-"""MedMCQA loader for the cross-dataset robustness experiment.
-
-Uses `openlifescienceai/medmcqa` on HuggingFace. Each row has fields
-`question`, `opa..opd` (4 options as separate columns), `cop` (0-indexed
-correct option), `subject_name`, `topic_name`, `exp` (explanation, ignored).
-
-We treat each MedMCQA item as a single textbook-register variant (no
-register rewriting). The probing pipeline can then evaluate a probe trained
-on MedQA-textbook activations on these MedMCQA-textbook activations to
-report cross-dataset transfer.
-
-Validation split is used by default because the test split's labels are
-held out by the dataset authors.
-"""
+"""MedMCQA loader for the cross-dataset robustness experiment."""
 from __future__ import annotations
 
 from pathlib import Path

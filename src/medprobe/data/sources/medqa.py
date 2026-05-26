@@ -1,8 +1,4 @@
-"""MedQA (US, 4-option English) loader.
-
-Uses `GBaker/MedQA-USMLE-4-options` on HuggingFace. The older `bigbio/med_qa`
-config requires the legacy dataset-scripts loader, which datasets>=4.0 removed.
-"""
+"""MedQA (US, 4-option English) loader."""
 from __future__ import annotations
 
 from pathlib import Path

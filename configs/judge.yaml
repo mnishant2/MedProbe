@@ -1,5 +1,5 @@
 # LLM-as-judge configuration for dataset-quality evaluation.
-# Used by scripts/09_judge_quality.py and scripts/10_select_generator.py.
+# Used by scripts/judge_quality.py and scripts/select_generator.py.
 
 judge:
   enabled: true
@@ -113,7 +113,7 @@ judge:
         - id: u2
           text: The style feels natural, not an awkward attempt at the register.
 
-  # Weights for the final weighted score used by scripts/10_select_generator.py.
+  # Weights for the final weighted score used by scripts/select_generator.py.
   # Sum to 1.0. Factual fidelity on *wrong* answers is the most important signal
   # because label corruption ruins the probe experiment.
   selection_weights:

@@ -1,6 +1,5 @@
 #!/usr/bin/env python
-"""Train probes on textbook register + evaluate on all registers × layers × positions.
-Appends results to outputs/probes/probe_results.csv."""
+"""Train probes on textbook register + evaluate on all registers × layers × positions."""
 from __future__ import annotations
 
 import argparse

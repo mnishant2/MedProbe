@@ -1,22 +1,5 @@
 #!/usr/bin/env python
-"""Marks & Tegmark (2024) difference-in-means probe.
-
-The truth direction w is the difference of class-conditional means in
-hidden-state space: w = μ(correct) − μ(wrong), normalised. The probe score is
-the dot product w · h. AUROC is then computed as for the logistic-regression
-probe.
-
-Marks & Tegmark report this generalises as well as logistic regression and
-identifies more causally implicated directions. We replicate the comparison in
-the medical domain at the best-textbook layer per model (the same layer used by
-the linear probe in Section 4.4 of the long paper).
-
-Output: outputs/probes/diff_means_probe.csv with columns
-    model_slug, generator, layer, position, register, n,
-    auroc_logreg, auroc_diff_means, delta_auroc
-
-Pure CPU. Reads existing activations.
-"""
+"""Marks & Tegmark (2024) difference-in-means probe."""
 from __future__ import annotations
 
 import argparse
@@ -63,7 +46,7 @@ def diff_means_auroc(w: np.ndarray, b: float, X: np.ndarray, y: np.ndarray) -> f
 def best_textbook_layer(activations_dir, variants, model_slug, layers, position, train_register):
     """Pick the best-textbook layer by training a logistic probe at each layer
     and scoring on its own held-out 20% (no bootstrap, just point AUROC). This
-    mirrors how the existing 06_train_probes.py picks the best layer."""
+    mirrors how the existing train_probes.py picks the best layer."""
     best_layer, best_auroc = None, -1.0
     for layer in layers:
         X, y, metas = load_probe_matrix(

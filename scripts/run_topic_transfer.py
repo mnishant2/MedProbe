@@ -1,27 +1,5 @@
 #!/usr/bin/env python
-"""Specialty-disjoint topic-transfer probe evaluation.
-
-Train a probe on textbook-register activations from a *subset of specialties*,
-then evaluate it on the held-out specialties (topic-transfer) and on a held-out
-20%% of the same training specialties (in-distribution baseline). Δ_topic is
-in_dist_auroc minus topic_auroc.
-
-Repeats over K random specialty splits to get bootstrap CIs at the split level.
-Within each cell, reports a fact-level bootstrap CI as well, matching the
-convention in scripts/06_train_probes.py.
-
-Activations are not re-extracted. The script reads existing per-variant .npz
-files from outputs/activations/<generator>/<model>/. Pure CPU job; the rome
-partition is sufficient.
-
-Outputs to outputs/probes/topic_transfer.csv with columns:
-    model_slug, generator, split_id, seed, layer, position,
-    n_train_specs, n_test_specs, n_train_facts, n_test_facts_in,
-    n_test_facts_out,
-    in_dist_auroc, in_dist_ci_lo, in_dist_ci_hi,
-    topic_auroc,   topic_ci_lo,   topic_ci_hi,
-    delta_topic
-"""
+"""Specialty-disjoint topic-transfer probe evaluation."""
 from __future__ import annotations
 
 import argparse

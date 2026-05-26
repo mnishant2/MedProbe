@@ -1,12 +1,5 @@
 #!/usr/bin/env python
-"""Self-consistency baseline: 3 temperature-sampled answers per variant, majority vote.
-
-Writes `outputs/activations/<model>/self_consistency.json` with one row per
-variant containing: fact_id, register, label, samples (list of 3 verbal labels),
-majority, agreement (fraction agreeing with majority).
-
-Downstream: scripts/06_train_probes.py picks this up as a third output baseline.
-"""
+"""Self-consistency baseline: 3 temperature-sampled answers per variant, majority vote."""
 from __future__ import annotations
 
 import argparse

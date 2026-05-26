@@ -1,10 +1,4 @@
-"""Train probes: linear logistic regression (default) or a small MLP.
-
-The MLP baseline tests whether the factual signal is *linearly* recoverable
-(Marks & Tegmark 2024 assumption) or only non-linearly extractable. If MLP
-AUROC is comparable to linear, the "geometry of truth" linear-direction
-framing holds; if MLP is much better, truth is non-linearly encoded.
-"""
+"""Train probes: linear logistic regression (default) or a small MLP."""
 from __future__ import annotations
 
 from dataclasses import dataclass

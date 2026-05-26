@@ -1,22 +1,5 @@
 #!/usr/bin/env python
-"""Inter-rater reliability for two judges on the same generator's variants.
-
-Loads `outputs/judge/<generator>/<judge_a>/scores.json` and
-`outputs/judge/<generator>/<judge_b>/scores.json`, joins them on the variant
-key (fact_id × register × label), and reports:
-
-  * Pearson correlation of composite + per-dimension scores across variants
-  * Exact-agreement rate on each binary question
-  * Cohen's kappa across all binary questions (pooled)
-  * Disagreements on factual_fidelity — the critical gate — listed per fact
-
-The script is read-only; it does not touch the judge files.
-
-Examples
-    uv run python scripts/11_judge_consistency.py --generator sonnet     --judges gpt-4o gemini-flash
-    uv run python scripts/11_judge_consistency.py --generator gemini     --judges gpt-4o claude-sonnet
-    uv run python scripts/11_judge_consistency.py --generator gpt4o-mini --judges claude-sonnet gemini-flash
-"""
+"""Inter-rater reliability for two judges on the same generator's variants."""
 from __future__ import annotations
 
 import argparse
